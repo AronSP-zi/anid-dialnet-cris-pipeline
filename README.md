@@ -65,3 +65,9 @@ conda activate dialnet-cris-anid
 
 - **Código fuente y pruebas (`src/`, `tests/`):** [MIT License](./LICENSE) — Copyright (c) 2026 Aron Benjamín Salinas Pérez.
 - **Documentación metodológica y catálogos (`*.md`, `diccionario_entidades.csv`):** [Creative Commons Attribution 4.0 International (CC-BY 4.0)](./LICENSE-DATA-DOCS.md).
+
+## Agradecimientos y referencias metodológicas
+
+La arquitectura de reproducibilidad, el Plan de Gestión de Software y la política de licenciamiento dual de este repositorio se inspiran en las buenas prácticas de ciencia abierta y gestión ética de datos promovidas por **Ricardo Hartley Belmar** y en la guía comunitaria abierta:
+
+- The Turing Way Community. (2025). *The Turing Way: A handbook for reproducible, ethical and collaborative research*. Zenodo. [https://doi.org/10.5281/zenodo.3233853](https://doi.org/10.5281/zenodo.3233853)

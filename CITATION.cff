@@ -5,8 +5,10 @@ type: software
 authors:
   - family-names: "Salinas Pérez"
     given-names: "Aron Benjamín"
-version: "1.0.0"
-date-released: "2026-12-16"
+    orcid: "https://orcid.org/0009-0004-7046-5564"
+repository-code: "https://github.com/AronSP-zi/anid-dialnet-cris-pipeline"
+version: "1.0.1"
+date-released: "2026-12-17"
 license: MIT
 abstract: "Herramienta reproducible y auditable de código abierto para cruzar bases históricas de proyectos ANID con nóminas de investigadores mediante ORCID y OpenAlex (ROR), aislando casos nominales para revisión humana y generando los 8 ficheros CSV validados del módulo de Financiaciones de Dialnet CRIS. Licenciamiento dual: código fuente y pruebas bajo MIT (LICENSE); documentación metodológica y catálogos versionados bajo CC-BY-4.0 (LICENSE-DATA-DOCS.md)."
 keywords:
@@ -16,4 +18,5 @@ keywords:
   - OpenAlex
   - ROR
   - Reproducibilidad
+  - Ciencia Abierta
   - Sistemas CRIS

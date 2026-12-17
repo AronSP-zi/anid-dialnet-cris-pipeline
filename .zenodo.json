@@ -4,7 +4,8 @@
   "description": "Sistema reproducible y auditable en Python para la extracción congelada desde ORCID v3.0 y OpenAlex (filtrado por identificador ROR institucional en la autoría del investigador), cruce por niveles de certeza con la Base de Datos Histórica de ANID, aislamiento estricto de discrepancias para revisión humana y generación validada de los 8 ficheros CSV de carga de financiaciones en Dialnet CRIS. Licenciamiento dual: código bajo MIT y documentación/catálogos bajo CC-BY-4.0.",
   "creators": [
     {
-      "name": "Salinas Pérez, Aron Benjamín"
+      "name": "Salinas Pérez, Aron Benjamín",
+      "orcid": "0009-0004-7046-5564"
     }
   ],
   "license": "MIT",
@@ -20,5 +21,6 @@
     "Ciencia Abierta",
     "Sistemas CRIS"
   ],
-  "notes": "Licenciamiento dual: código fuente y pruebas bajo MIT License (archivo LICENSE); documentación técnica y catálogos de entidades versionados bajo CC-BY-4.0 (archivo LICENSE-DATA-DOCS.md). Los insumos y salidas operativas con RUT personal quedan excluidos del paquete público mediante .gitignore. Licencias de terceros registradas en THIRD_PARTY_LICENSES.md."
+  "notes": "Licenciamiento dual: código fuente y pruebas bajo MIT License (archivo LICENSE); documentación técnica y catálogos de entidades versionados bajo CC-BY-4.0 (archivo LICENSE-DATA-DOCS.md). Los insumos y salidas operativas con RUT personal quedan excluidos del paquete público mediante .gitignore. Licencias de terceros registradas en THIRD_PARTY_LICENSES.md.",
+  "version": "1.0.1"
 }

@@ -18,7 +18,7 @@ generador = importlib.import_module("03_generar_dialnet_cris")
 consolidado = importlib.import_module("04_generar_consolidado_visual")
 from utils import (
     calcular_fechas_dialnet,
-    es_institucion_ua,
+    es_institucion_local,
     formatear_nif_chile,
     indexar_bdh_canonico,
     mapear_ambito_dialnet,
@@ -111,7 +111,7 @@ class TestPipelineDialnetCRIS(unittest.TestCase):
                 "ror_id": "https://ror.org/XXXXXXXXX",
                 "openalex_id": "https://openalex.org/IXXXXXXXXXX",
             },
-            "reglas_carga": {"exigir_ror_ua_en_autor_openalex": True},
+            "reglas_carga": {"exigir_ror_institucional_en_autor_openalex": True},
         }
         payload_coautor_local_pero_autor_externo = {
             "results": [{
@@ -260,8 +260,8 @@ class TestPipelineDialnetCRIS(unittest.TestCase):
             norm_texto("UNIVERSIDAD DE CHILE"): "UCHILE",
         }
         inst_local = norm_texto("UNIVERSIDAD DE EJEMPLO")
-        self.assertTrue(es_institucion_ua("UNIVERSIDAD DE EJEMPLO; UNIVERSIDAD DE CHILE", inst_local))
-        self.assertFalse(es_institucion_ua("UNIVERSIDAD DE CHILE", inst_local))
+        self.assertTrue(es_institucion_local("UNIVERSIDAD DE EJEMPLO; UNIVERSIDAD DE CHILE", inst_local))
+        self.assertFalse(es_institucion_local("UNIVERSIDAD DE CHILE", inst_local))
         self.assertEqual(resolver_entidades_socias("PONTIFICIA UNIVERSIDAD CATOLICA DE CHILE", ent_map, inst_local), ["PUC_CHILE"])
         self.assertEqual(resolver_entidades_socias("PONTIFICIA UNIVERSIDAD CATOLICA DE VALPARAISO", ent_map, inst_local), ["PUCV"])
         self.assertEqual(

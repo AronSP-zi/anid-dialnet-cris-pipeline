@@ -23,7 +23,7 @@ import pandas as pd
 from utils import (
     cargar_bdh_unificada,
     cargar_config,
-    es_institucion_ua,
+    es_institucion_local,
     formatear_nif_chile,
     indexar_bdh_canonico,
     leer_personas_con_asserts,
@@ -206,19 +206,19 @@ def extraer_folios_desde_openalex(
 ) -> List[dict]:
     """
     Extrae folios de grants/awards únicamente en obras donde se verifica el ROR UA.
-    Cuando se provee `openalex_id` u `orcid` y `exigir_ror_ua_en_autor_openalex` es True,
+    Cuando se provee `openalex_id` u `orcid` y `exigir_ror_institucional_en_autor_openalex` es True,
     exige que la afiliación ROR UA corresponda específicamente al autor consultado.
     """
     ror_objetivo = cfg["institucion"]["ror_id"].lower()
     oa_inst_objetivo = cfg["institucion"]["openalex_id"].lower()
-    exigir_en_autor = (cfg.get("reglas_carga") or {}).get("exigir_ror_ua_en_autor_openalex", True)
+    exigir_en_autor = (cfg.get("reglas_carga") or {}).get("exigir_ror_institucional_en_autor_openalex", True)
     oa_clean = (openalex_id or "").strip().lower()
     orc_clean = (orcid or "").strip().lower()
     filtrar_por_autor = exigir_en_autor and bool(oa_clean or orc_clean)
 
     encontrados = []
     for work in oa_payload.get("results", []):
-        tiene_ror_ua = False
+        tiene_ror_institucional = False
         for auth in work.get("authorships", []):
             if filtrar_por_autor and not _authorship_corresponde_a_investigador(auth, oa_clean, orc_clean):
                 continue
@@ -226,11 +226,11 @@ def extraer_folios_desde_openalex(
                 ror_w = str(inst.get("ror") or "").lower()
                 id_w = str(inst.get("id") or "").lower()
                 if ror_w == ror_objetivo or id_w == oa_inst_objetivo:
-                    tiene_ror_ua = True
+                    tiene_ror_institucional = True
                     break
-            if tiene_ror_ua:
+            if tiene_ror_institucional:
                 break
-        if not tiene_ror_ua:
+        if not tiene_ror_institucional:
             continue
 
         lista_awards = work.get("awards") or work.get("grants") or []
@@ -358,7 +358,7 @@ def main():
 
     dir_orcid = cfg["rutas"]["cache_orcid_dir"]
     dir_oa = cfg["rutas"]["cache_openalex_dir"]
-    inst_ua_norm = norm_texto(cfg["institucion"]["nombre_anid_exacto"])
+    inst_local_norm = norm_texto(cfg["institucion"]["nombre_anid_exacto"])
 
     registros_trazabilidad = []
     alertas_retracciones = []
@@ -401,14 +401,14 @@ def main():
                     if es_col_o:
                         colisiones_temporales_descartadas += 1
                         continue
-                    es_inst_ua = es_institucion_ua(proy["INSTITUCION_PRINCIPAL"], inst_ua_norm)
-                    if not afil_ok and not es_inst_ua:
+                    es_inst_local = es_institucion_local(proy["INSTITUCION_PRINCIPAL"], inst_local_norm)
+                    if not afil_ok and not es_inst_local:
                         continue
                     if (cod, id_local) in pares_verificados:
                         continue
                     pares_verificados.add((cod, id_local))
                     rol_asig = rol_ip if es_ip_por_nombre(p["nombre"], proy["NOMBRE_RESPONSABLE"]) else rol_inv
-                    if es_inst_ua:
+                    if es_inst_local:
                         folios_ua_con_algun_vinculo.add(cod)
                         if rol_asig == rol_ip:
                             folios_ua_con_ip_verificado.add(cod)
@@ -418,7 +418,7 @@ def main():
                         "codigo_proyecto_anid": cod,
                         "fuente_anid": proy["FUENTE_ANID"],
                         "institucion_principal_anid": proy["INSTITUCION_PRINCIPAL"],
-                        "es_institucion_principal_ua": "SI" if es_inst_ua else "NO",
+                        "es_institucion_principal_local": "SI" if es_inst_local else "NO",
                         "id_local_persona": id_local,
                         "nif_persona": nif,
                         "nombre_persona_nomina": p["nombre"],
@@ -426,7 +426,7 @@ def main():
                         "rol_sugerido": rol_asig,
                         "llave_primaria": f"ORCID:{orcid} + FOLIO:{item['folio_norm']}",
                         "agencia_reportada_api": item.get("agencia_api", ""),
-                        "evidencia_afiliacion": detalle_afil if afil_ok else "BDH_INSTITUCION_PRINCIPAL_UA",
+                        "evidencia_afiliacion": detalle_afil if afil_ok else "BDH_INSTITUCION_PRINCIPAL_LOCAL",
                         "api_fuente": "ORCID_PUBLIC_V3",
                         "fecha_consulta_utc": ts_o,
                         "archivo_json_respaldo": ruta_o_posix,
@@ -475,10 +475,10 @@ def main():
                             continue
                     if (cod, id_local) in pares_verificados:
                         continue
-                    es_inst_ua = es_institucion_ua(proy["INSTITUCION_PRINCIPAL"], inst_ua_norm)
+                    es_inst_local = es_institucion_local(proy["INSTITUCION_PRINCIPAL"], inst_local_norm)
                     pares_verificados.add((cod, id_local))
                     rol_asig = rol_ip if es_ip_por_nombre(p["nombre"], proy["NOMBRE_RESPONSABLE"]) else rol_inv
-                    if es_inst_ua:
+                    if es_inst_local:
                         folios_ua_con_algun_vinculo.add(cod)
                         if rol_asig == rol_ip:
                             folios_ua_con_ip_verificado.add(cod)
@@ -488,7 +488,7 @@ def main():
                         "codigo_proyecto_anid": cod,
                         "fuente_anid": proy["FUENTE_ANID"],
                         "institucion_principal_anid": proy["INSTITUCION_PRINCIPAL"],
-                        "es_institucion_principal_ua": "SI" if es_inst_ua else "NO",
+                        "es_institucion_principal_local": "SI" if es_inst_local else "NO",
                         "id_local_persona": id_local,
                         "nif_persona": nif,
                         "nombre_persona_nomina": p["nombre"],
@@ -507,7 +507,7 @@ def main():
     # --- NIVEL 3 (REVISIÓN HUMANA): Proyectos BDH de la UA sin IP verificado en Nivel 1/2 ---
     registros_nivel_3 = []
     for cod, proy in bdh_por_codigo.items():
-        if not es_institucion_ua(proy["INSTITUCION_PRINCIPAL"], inst_ua_norm):
+        if not es_institucion_local(proy["INSTITUCION_PRINCIPAL"], inst_local_norm):
             continue
         if cod in folios_ua_con_ip_verificado:
             continue

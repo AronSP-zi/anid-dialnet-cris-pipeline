@@ -27,7 +27,7 @@ from utils import (
     calcular_fechas_dialnet,
     cargar_bdh_unificada,
     cargar_config,
-    es_institucion_ua,
+    es_institucion_local,
     formatear_nif_chile,
     indexar_bdh_canonico,
     leer_personas_con_asserts,
@@ -242,8 +242,8 @@ def main():
         niveles_ok.add("NIVEL_2_OPENALEX_ROR")
     if not df_ver.empty:
         df_ver = df_ver[df_ver["nivel_certeza"].isin(niveles_ok)].copy()
-        if reglas.get("solo_institucion_principal_ua", False):
-            df_ver = df_ver[df_ver["es_institucion_principal_ua"] == "SI"].copy()
+        if reglas.get("solo_institucion_principal_local", False):
+            df_ver = df_ver[df_ver["es_institucion_principal_local"] == "SI"].copy()
 
     n3_aprobados = pd.DataFrame()
     if reglas.get("incluir_nivel_3_solo_si_aprobado_manual", True) and not df_n3.empty:
@@ -251,7 +251,7 @@ def main():
 
     bdh_by_code, _ = indexar_bdh_canonico(bdh)
     pers_by_id = {r["id_local_norm"]: r.to_dict() for _, r in personas.iterrows()}
-    inst_ua_norm = norm_texto(cfg["institucion"]["nombre_anid_exacto"])
+    inst_local_norm = norm_texto(cfg["institucion"]["nombre_anid_exacto"])
 
     campo_pid = reglas.get("campo_persona_id", "id_local")
     assert campo_pid in {"id_local", "id"}, f"campo_persona_id no soportado en config.yaml: {campo_pid!r}"
@@ -282,15 +282,15 @@ def main():
         yr_ini, yr_conc = obtener_agno_inicio_bdh(proy, preferir_fallo=preferir_fallo)
         f_ini, f_fin = calcular_fechas_dialnet(yr_ini, proy.get("DURACION_MESES", ""), agno_concurso=yr_conc)
         importe, divisa = parsear_monto_bdh(proy.get("MONTO_ADJUDICADO", ""), proy.get("MONEDA", ""))
-        es_ua = es_institucion_ua(proy["INSTITUCION_PRINCIPAL"], inst_ua_norm)
-        socios = resolver_entidades_socias(proy["INSTITUCION_PRINCIPAL"], ent_map, inst_ua_norm)
+        es_local = es_institucion_local(proy["INSTITUCION_PRINCIPAL"], inst_local_norm)
+        socios = resolver_entidades_socias(proy["INSTITUCION_PRINCIPAL"], ent_map, inst_local_norm)
         conv_cod = ent_map.get("ANID" if int(yr_ini) >= 2020 else "CONICYT", "ANID")
         tipo_id = mapear_tipo_dialnet(proy.get("PROGRAMA", ""), proy.get("INSTRUMENTO", ""))
         ambito = mapear_ambito_dialnet(proy.get("PROGRAMA", ""), proy.get("INSTRUMENTO", ""))
 
-        if es_ua and not socios:
+        if es_local and not socios:
             colab, colab_rol, rol_socia = "N", "", ""
-        elif es_ua and socios:
+        elif es_local and socios:
             colab, colab_rol, rol_socia = "S", "coordinador", "participante"
         else:
             colab, colab_rol, rol_socia = "S", "participante", "coordinador"
@@ -322,7 +322,7 @@ def main():
             "fecha_fin": f_fin,
             "regimen": regimen_def,
             "importe": importe,
-            "importe_visible": "S" if (es_ua and importe) else "N",
+            "importe_visible": "S" if (es_local and importe) else "N",
             "importe_divisa": divisa if importe else "",
             "ambito": ambito,
             "caracter": caracter_def,

@@ -47,7 +47,7 @@ reglas_carga:
   incluir_nivel_3_solo_si_aprobado_manual: true
   # Exige en Nivel 2 que la afiliación ROR institucional pertenezca específicamente al autor
   # consultado en la obra de OpenAlex (evita atribuir ROR local por coautores de terceros).
-  exigir_ror_ua_en_autor_openalex: true
+  exigir_ror_institucional_en_autor_openalex: true
   # Si una obra en OpenAlex está marcada como retractada (is_retracted=true), registra la alerta
   # en auditoría y descarta esa obra como evidencia automática de financiamiento.
   bloquear_obras_retractadas_nivel_2: true
@@ -68,7 +68,7 @@ reglas_carga:
   # Si true (modo conservador), solo carga proyectos donde INSTITUCION_PRINCIPAL incluye a la institución configurada.
   # Si false (modo extendido), incluye también proyectos ANID externos confirmados por Nivel 1/2
   # marcando importe_visible = N para no inflar el presupuesto institucional.
-  solo_institucion_principal_ua: false
+  solo_institucion_principal_local: false
   # Lista auditable (sin RUTs) para excluir colisiones confirmadas de folios
   # entre agencias extranjeras y códigos históricos de ANID.
   # Ejemplo sintético:

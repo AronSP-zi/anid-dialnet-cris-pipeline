@@ -13,7 +13,9 @@ Usted es libre de:
 - **Adaptar:** Remezclar, transformar y construir a partir del material (generar obras derivadas, nuevos cruces, visualizaciones o integraciones con otros CRIS).
 
 Bajo las siguientes condiciones:
-- **Atribución (BY):** Debe dar el crédito adecuado a **Aron Benjamín Salinas Pérez**, proporcionar un enlace a la licencia ([https://creativecommons.org/licenses/by/4.0/deed.es](https://creativecommons.org/licenses/by/4.0/deed.es)) e indicar si se han realizado cambios.
+- **Atribución (BY):** Debe dar el crédito adecuado a **Aron Benjamín Salinas Pérez**, proporcionar un enlace a la licencia e indicar si se han realizado cambios.
+  - Resumen legible para personas: [https://creativecommons.org/licenses/by/4.0/deed.es](https://creativecommons.org/licenses/by/4.0/deed.es)
+  - Texto legal completo (vinculante): [https://creativecommons.org/licenses/by/4.0/legalcode.es](https://creativecommons.org/licenses/by/4.0/legalcode.es)
 - **Sin restricciones adicionales:** No puede aplicar términos legales ni medidas tecnológicas que restrinjan legalmente a otros hacer cualquier uso permitido por la licencia.
 
 ## Justificación técnica: por qué NO se usa CC-BY-ND

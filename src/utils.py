@@ -265,14 +265,14 @@ def mapear_ambito_dialnet(programa: Optional[str], instrumento: Optional[str]) -
     return "nacional"
 
 
-def es_institucion_ua(institucion_raw: Optional[str], inst_ua_norm: str) -> bool:
+def es_institucion_local(institucion_raw: Optional[str], inst_local_norm: str) -> bool:
     """Verifica si la institución configurada figura entre las instituciones principales (soportando listas separadas por ';')."""
     if not institucion_raw:
         return False
-    return any(norm_texto(parte) == inst_ua_norm for parte in str(institucion_raw).split(";"))
+    return any(norm_texto(parte) == inst_local_norm for parte in str(institucion_raw).split(";"))
 
 
-def resolver_entidades_socias(institucion_raw: Optional[str], ent_map: Dict[str, str], inst_ua_norm: str) -> List[str]:
+def resolver_entidades_socias(institucion_raw: Optional[str], ent_map: Dict[str, str], inst_local_norm: str) -> List[str]:
     """
     Resuelve una o varias instituciones separadas por ';' en códigos de entidad limpios,
     descartando placeholders ('NO APLICA', 'SOCIEDAD ANONIMA', 'PARTICULAR', etc.) y evitando
@@ -283,7 +283,7 @@ def resolver_entidades_socias(institucion_raw: Optional[str], ent_map: Dict[str,
     resultado: List[str] = []
     for parte in str(institucion_raw).split(";"):
         norm_inst = norm_texto(parte)
-        if not norm_inst or norm_inst == inst_ua_norm or norm_inst in INSTITUCIONES_PLACEHOLDER:
+        if not norm_inst or norm_inst == inst_local_norm or norm_inst in INSTITUCIONES_PLACEHOLDER:
             continue
         if norm_inst in ent_map:
             ent_id = ent_map[norm_inst]
