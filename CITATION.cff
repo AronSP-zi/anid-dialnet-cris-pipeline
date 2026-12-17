@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Pipeline Reproducible de Carga de Financiaciones ANID para Dialnet CRIS"
+message: "Si utilizas este software o su metodología, por favor cítalo usando estos metadatos."
+type: software
+authors:
+  - family-names: "Salinas Pérez"
+    given-names: "Aron Benjamín"
+version: "1.0.0"
+date-released: "2026-12-16"
+license: MIT
+abstract: "Herramienta reproducible y auditable de código abierto para cruzar bases históricas de proyectos ANID con nóminas de investigadores mediante ORCID y OpenAlex (ROR), aislando casos nominales para revisión humana y generando los 8 ficheros CSV validados del módulo de Financiaciones de Dialnet CRIS. Licenciamiento dual: código fuente y pruebas bajo MIT (LICENSE); documentación metodológica y catálogos versionados bajo CC-BY-4.0 (LICENSE-DATA-DOCS.md)."
+keywords:
+  - Dialnet CRIS
+  - ANID
+  - ORCID
+  - OpenAlex
+  - ROR
+  - Reproducibilidad
+  - Sistemas CRIS

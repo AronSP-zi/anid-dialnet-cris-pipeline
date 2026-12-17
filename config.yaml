@@ -1,0 +1,78 @@
+# Configuración centralizada del pipeline reproducible de financiaciones ANID para Dialnet CRIS
+encoding: "utf-8"
+
+institucion:
+  nombre_oficial: "Universidad de Ejemplo"
+  nombre_anid_exacto: "UNIVERSIDAD DE EJEMPLO"
+  ror_id: "https://ror.org/XXXXXXXXX"
+  ror_code: "XXXXXXXXX"
+  openalex_id: "https://openalex.org/IXXXXXXXXXX"
+  openalex_code: "IXXXXXXXXXX"
+  grid_id: "grid.XXXXXX.X"
+  ringgold_id: "000000"
+  variantes_texto_orcid:
+    - "UNIVERSIDAD DE EJEMPLO"
+    - "EXAMPLE UNIVERSITY"
+    - "U. DE EJEMPLO"
+
+rutas:
+  personas_csv: "01_inputs/personas_con_identificadores.csv"
+  bdh_historica_csv: "01_inputs/BDH_HISTORICA.csv"
+  bdh_milenio_csv: "01_inputs/BDH_PROYECTOS_MILENIO.csv"
+  diccionario_entidades_csv: "diccionario_entidades.csv"
+  cache_orcid_dir: "02_cache_apis/orcid"
+  cache_openalex_dir: "02_cache_apis/openalex"
+  manifest_apis_json: "02_cache_apis/manifest_extraccion.json"
+  verificados_csv: "03_auditoria/verificados_trazabilidad.csv"
+  auditoria_xlsx: "03_auditoria/matriz_trazabilidad_auditoria.xlsx"
+  consolidado_visual_xlsx: "03_auditoria/consolidado_visual_dialnet_cris.xlsx"
+  discrepancias_csv: "03_auditoria/discrepancias_revision_humana.csv"
+  salida_dialnet_dir: "04_salida_dialnet_cris"
+  log_ejecucion_json: "03_auditoria/registro_entorno_ejecucion.json"
+
+apis:
+  # Correo de contacto para el "polite pool" de OpenAlex y User-Agent de ORCID
+  contact_email: "contacto@institucion.ejemplo.cl"
+  timeout_segundos: 30
+  max_reintentos: 3
+  pausa_entre_consultas_seg: 0.25
+  abortar_si_falla_esquema: true
+
+reglas_carga:
+  # Separación estricta: solo los niveles 1 y 2 entran automáticamente a los 8 CSV.
+  # Los registros de Nivel 3 solo se incorporan si un humano marca APROBADO=SI en
+  # 03_auditoria/discrepancias_revision_humana.csv.
+  incluir_nivel_1_orcid: true
+  incluir_nivel_2_openalex_ror: true
+  incluir_nivel_3_solo_si_aprobado_manual: true
+  # Exige en Nivel 2 que la afiliación ROR institucional pertenezca específicamente al autor
+  # consultado en la obra de OpenAlex (evita atribuir ROR local por coautores de terceros).
+  exigir_ror_ua_en_autor_openalex: true
+  # Si una obra en OpenAlex está marcada como retractada (is_retracted=true), registra la alerta
+  # en auditoría y descarta esa obra como evidencia automática de financiamiento.
+  bloquear_obras_retractadas_nivel_2: true
+  # Umbral máximo de años entre el año ANID y la obra/financiamiento reportado cuando el
+  # financiador de la API es extranjero (bloquea colisiones con agencias foráneas en Nivel 1 y 2).
+  max_brecha_agnos_agencia_extranjera: 20
+  # Usa AGNO_FALLO de ANID cuando esté disponible (evita adelantar 1 año concursos fallados el año siguiente)
+  preferir_agno_fallo_anid: true
+  # Exige que toda entidad convocante o socia exista en diccionario_entidades.csv
+  exigir_entidades_en_diccionario: true
+  # Columna de la nómina usada como persona_id en financiaciones_personas.csv ("id_local" o "id")
+  campo_persona_id: "id_local"
+  # Literales configurables según /manage/ficheros/definicion.xhtml del portal Dialnet CRIS institucional
+  rol_investigador_principal: "IP"
+  rol_coinvestigador: "INV"
+  regimen_por_defecto: "competitivo"
+  caracter_por_defecto: "publico"
+  # Si true (modo conservador), solo carga proyectos donde INSTITUCION_PRINCIPAL incluye a la institución configurada.
+  # Si false (modo extendido), incluye también proyectos ANID externos confirmados por Nivel 1/2
+  # marcando importe_visible = N para no inflar el presupuesto institucional.
+  solo_institucion_principal_ua: false
+  # Lista auditable (sin RUTs) para excluir colisiones confirmadas de folios
+  # entre agencias extranjeras y códigos históricos de ANID.
+  # Ejemplo sintético:
+  #   - codigo_proyecto_anid: "9999999"
+  #     orcid: "0000-0000-0000-0000"
+  #     motivo: "Colisión de folio con proyecto extranjero homónimo"
+  exclusiones_auditadas: []

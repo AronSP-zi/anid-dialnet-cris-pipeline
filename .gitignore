@@ -1,0 +1,45 @@
+# Entornos virtuales, bytecode y herramientas de pruebas
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+.env
+*.env
+
+# Archivos temporales de sistema operativo, editores y bloqueo de Office
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*
+*.tmp
+*.temp
+*.bak
+*.swp
+*.log
+
+# Resguardo estricto de datos personales (RUT / NIF), cachés de APIs, auditoría y salidas CRIS:
+01_inputs/*
+!01_inputs/README_INPUTS.txt
+02_cache_apis/
+03_auditoria/
+04_salida_dialnet_cris/
+
+# Archivos binarios, bases de datos y paquetes comprimidos potencialmente sensibles
+*.xlsx
+*.xls
+*.parquet
+*.feather
+*.db
+*.sqlite
+*.sqlite3
+*.pkl
+*.pickle
+*.zip
+*.7z
+*.rar
+*.tar.gz

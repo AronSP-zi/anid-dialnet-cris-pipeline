@@ -1,0 +1,24 @@
+{
+  "title": "Pipeline Reproducible de Carga de Financiaciones ANID para Dialnet CRIS",
+  "upload_type": "software",
+  "description": "Sistema reproducible y auditable en Python para la extracción congelada desde ORCID v3.0 y OpenAlex (filtrado por identificador ROR institucional en la autoría del investigador), cruce por niveles de certeza con la Base de Datos Histórica de ANID, aislamiento estricto de discrepancias para revisión humana y generación validada de los 8 ficheros CSV de carga de financiaciones en Dialnet CRIS. Licenciamiento dual: código bajo MIT y documentación/catálogos bajo CC-BY-4.0.",
+  "creators": [
+    {
+      "name": "Salinas Pérez, Aron Benjamín"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "spa",
+  "keywords": [
+    "Dialnet CRIS",
+    "ANID",
+    "ORCID",
+    "OpenAlex",
+    "ROR",
+    "Reproducibilidad",
+    "Ciencia Abierta",
+    "Sistemas CRIS"
+  ],
+  "notes": "Licenciamiento dual: código fuente y pruebas bajo MIT License (archivo LICENSE); documentación técnica y catálogos de entidades versionados bajo CC-BY-4.0 (archivo LICENSE-DATA-DOCS.md). Los insumos y salidas operativas con RUT personal quedan excluidos del paquete público mediante .gitignore. Licencias de terceros registradas en THIRD_PARTY_LICENSES.md."
+}

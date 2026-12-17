@@ -1,0 +1,57 @@
+codigo_interno,entidad_id_dialnet,nombre_oficial,observacion
+ANID,ANID,Agencia Nacional de Investigación y Desarrollo (ANID),Proyectos adjudicados desde 2020 en adelante
+CONICYT,CONICYT,Comisión Nacional de Investigación Científica y Tecnológica (CONICYT),Proyectos adjudicados hasta 2019 (continuadora legal: ANID)
+UEJEMPLO,UEJEMPLO,Universidad de Ejemplo,Entidad local institucional (reemplazar por su universidad)
+CORFO,CORFO,Corporación de Fomento de la Producción (CORFO),Agencia sectorial
+INACH,INACH,Instituto Antártico Chileno (INACH),Agencia sectorial antártica
+PONTIFICIA UNIVERSIDAD CATOLICA DE CHILE,PUC_CHILE,Pontificia Universidad Católica de Chile,Universidad chilena socia / coordinadora
+PONTIFICIA UNIVERSIDAD CATOLICA DE VALPARAISO,PUCV,Pontificia Universidad Católica de Valparaíso,Universidad chilena socia / coordinadora
+UNIVERSIDAD DE CHILE,UCHILE,Universidad de Chile,Universidad chilena socia / coordinadora
+UNIVERSIDAD DE LA FRONTERA,UFRO,Universidad de La Frontera,Universidad chilena socia / coordinadora
+UNIVERSIDAD DE TALCA,UTALCA,Universidad de Talca,Universidad chilena socia / coordinadora
+UNIVERSIDAD DE SANTIAGO DE CHILE,USACH,Universidad de Santiago de Chile,Universidad chilena socia / coordinadora
+UNIVERSIDAD DE CONCEPCION,UDEC,Universidad de Concepción,Universidad chilena socia / coordinadora
+UNIVERSIDAD ANDRES BELLO,UNAB,Universidad Andrés Bello,Universidad chilena socia / coordinadora
+UNIVERSIDAD NACIONAL ANDRES BELLO,UNAB,Universidad Andrés Bello,Variante nominal histórica en BDH ANID
+UNIVERSIDAD CATOLICA DEL MAULE,UCM,Universidad Católica del Maule,Universidad chilena socia / coordinadora
+UNIVERSIDAD TECNICA FEDERICO SANTA MARIA,UTFSM,Universidad Técnica Federico Santa María,Universidad chilena socia / coordinadora
+UNIVERSIDAD DE VALPARAISO,UVALPO,Universidad de Valparaíso,Universidad chilena socia / coordinadora
+UNIVERSIDAD AUSTRAL DE CHILE,UACH,Universidad Austral de Chile,Universidad chilena socia / coordinadora
+UNIVERSIDAD MAYOR,UMAYOR,Universidad Mayor,Universidad chilena socia / coordinadora
+UNIVERSIDAD CATOLICA DEL NORTE,UCN,Universidad Católica del Norte,Universidad chilena socia / coordinadora
+UNIVERSIDAD DEL DESARROLLO,UDD,Universidad del Desarrollo,Universidad chilena socia / coordinadora
+UNIVERSIDAD CATOLICA DE TEMUCO,UCT,Universidad Católica de Temuco,Universidad chilena socia / coordinadora
+UNIVERSIDAD BERNARDO OHIGGINS,UBO,Universidad Bernardo O'Higgins,Universidad chilena socia / coordinadora
+UNIVERSIDAD CENTRAL DE CHILE,UCENTRAL,Universidad Central de Chile,Universidad chilena socia / coordinadora
+UNIVERSIDAD DEL BIO BIO,UBIOBIO,Universidad del Bío-Bío,Universidad chilena socia / coordinadora
+UNIVERSIDAD DE ANTOFAGASTA,UANTOF,Universidad de Antofagasta,Universidad chilena socia / coordinadora
+UNIVERSIDAD DIEGO PORTALES,UDP,Universidad Diego Portales,Universidad chilena socia / coordinadora
+UNIVERSIDAD DE LAS AMERICAS,UDLA,Universidad de Las Américas,Universidad chilena socia / coordinadora
+UNIVERSIDAD TECNOLOGICA METROPOLITANA,UTEM,Universidad Tecnológica Metropolitana,Universidad chilena socia / coordinadora
+UNIVERSIDAD ALBERTO HURTADO,UAH,Universidad Alberto Hurtado,Universidad chilena socia / coordinadora
+UNIVERSIDAD ARTURO PRAT,UNAP,Universidad Arturo Prat,Universidad chilena socia / coordinadora
+UNIVERSIDAD DE LOS ANDES,UANDES,Universidad de los Andes,Universidad chilena socia / coordinadora
+UNIVERSIDAD DE LOS LAGOS,ULAGOS,Universidad de Los Lagos,Universidad chilena socia / coordinadora
+UNIVERSIDAD DE MAGALLANES,UMAG,Universidad de Magallanes,Universidad chilena socia / coordinadora
+UNIVERSIDAD DE OHIGGINS,UOH,Universidad de O'Higgins,Universidad chilena socia / coordinadora
+UNIVERSIDAD DE PLAYA ANCHA DE CIENCIAS DE LA EDUCACION,UPLA,Universidad de Playa Ancha,Universidad chilena socia / coordinadora
+UNIVERSIDAD DE TARAPACA,UTARAPACA,Universidad de Tarapacá,Universidad chilena socia / coordinadora
+UNIVERSIDAD FINIS TERRAE,UFT,Universidad Finis Terrae,Universidad chilena socia / coordinadora
+UNIVERSIDAD METROPOLITANA DE CIENCIAS DE LA EDUCACION,UMCE,Universidad Metropolitana de Ciencias de la Educación,Universidad chilena socia / coordinadora
+UNIVERSIDAD SAN SEBASTIAN,USS,Universidad San Sebastián,Universidad chilena socia / coordinadora
+UNIVERSIDAD SANTO TOMAS,UST,Universidad Santo Tomás,Universidad chilena socia / coordinadora
+UNIVERSIDAD DE SEVILLA,USEVILLA,Universidad de Sevilla,Universidad extranjera socia / coordinadora
+CENTRO DE ESTUDIOS AVANZADOS EN ZONAS ARIDAS,CEAZA,Centro de Estudios Avanzados en Zonas Áridas (CEAZA),Centro regional de investigación
+CENTRO DE ESTUDIOS AVANZADOS EN ZONAS ARIDAS CEAZA,CEAZA,Centro de Estudios Avanzados en Zonas Áridas (CEAZA),Variante con sigla en BDH ANID
+CENTRO DE ESTUDIOS EN ALIMENTOS PROCESADOS CEAP,CEAP,Centro de Estudios en Alimentos Procesados (CEAP),Centro regional de investigación
+CENTRO REGIONAL DE ESTUDIOS EN ALIMENTOS SALUDABLES CREAS,CREAS,Centro Regional de Estudios en Alimentos Saludables (CREAS),Centro regional de investigación
+COMISION CHILENA DE ENERGIA NUCLEAR,CCHEN,Comisión Chilena de Energía Nuclear (CCHEN),Organismo público de investigación
+COMISION CHILENA DE ENERGIA NUCLEAR CCHEN,CCHEN,Comisión Chilena de Energía Nuclear (CCHEN),Variante con sigla en BDH ANID
+CORPORACION INSTITUTO DE ECOLOGIA Y BIODIVERSIDAD IEB,IEB,Instituto de Ecología y Biodiversidad (IEB),Centro de investigación
+INSTITUTO DE ECOLOGIA Y BIODIVERSIDAD IEB,IEB,Instituto de Ecología y Biodiversidad (IEB),Variante nominal en BDH ANID
+INSTITUTO DE INVESTIGACIONES AGROPECUARIAS INIA,INIA,Instituto de Investigaciones Agropecuarias (INIA),Instituto tecnológico público
+FUNDACION CIENCIA PARA LA VIDA,FCV,Fundación Ciencia & Vida,Centro privado de investigación
+FUNDACION CIENCIA TRANSLACIONAL,FCT,Fundación Ciencia Translacional,Centro privado de investigación
+FUNDACION INSTITUTO DE BIOLOGIA INTEGRATIVA,IBIO,Fundación Instituto de Biología Integrativa,Centro de investigación
+INSTITUTO DE CIENCIAS BIOLOGICAS,ICB,Instituto de Ciencias Biológicas,Centro de investigación
+LALLEMAND INC CHILE Y COMPANIA LIMITADA,LALLEMAND_CL,Lallemand Inc. Chile y Compañía Limitada,Entidad privada socia

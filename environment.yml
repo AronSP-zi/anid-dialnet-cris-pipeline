@@ -1,0 +1,12 @@
+name: dialnet-cris-anid
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.12.9
+  - pip=24.0
+  - pip:
+      - pandas==2.2.3
+      - openpyxl==3.1.5
+      - requests==2.32.5
+      - PyYAML==6.0.2
